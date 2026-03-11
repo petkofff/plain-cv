@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>plain-cv — HTML CV Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #333;
+      --muted: #666;
+      --border: #ddd;
+      --accent-plain: #3498db;
+      --accent-editorial: #8b3a2a;
+      --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --card-bg: #1e1e1e;
+        --text: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --accent-plain: #5dade2;
+        --accent-editorial: #d47a5a;
+        --shadow: 0 2px 16px rgba(0,0,0,0.4);
+      }
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card:hover {
+        box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      }
+    }
+
+    .card-preview {
+      height: 6px;
+    }
+
+    .card-preview.plain {
+      background: var(--accent-plain);
+    }
+
+    .card-preview.editorial {
+      background: var(--accent-editorial);
+    }
+
+    .card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-body h2.editorial-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn-plain {
+      background: var(--accent-plain);
+      color: #fff;
+    }
+
+    .btn-editorial {
+      background: var(--accent-editorial);
+      color: #fff;
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>plain-cv</h1>
+    <p>Single-file HTML CV templates. No build step, no dependencies — open in a browser and export to PDF.</p>
+  </header>
+
+  <main class="templates">
+    <div class="card">
+      <div class="card-preview plain"></div>
+      <div class="card-body">
+        <h2>Plain</h2>
+        <p>Clean, modern layout with a sans-serif typeface. Card-based design with subtle shadow and blue accents.</p>
+        <div class="tags">
+          <span class="tag">Sans-serif</span>
+          <span class="tag">Dark mode</span>
+          <span class="tag">A4 PDF</span>
+        </div>
+        <a href="template-plain.html" class="btn btn-plain">View template</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview editorial"></div>
+      <div class="card-body">
+        <h2 class="editorial-title">Editorial</h2>
+        <p>Warm, typographic layout using Playfair Display and Lora. Minimal structure with terracotta accents.</p>
+        <div class="tags">
+          <span class="tag">Serif</span>
+          <span class="tag">Dark mode</span>
+          <span class="tag">A4 PDF</span>
+        </div>
+        <a href="template-editorial.html" class="btn btn-editorial">View template</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/petkofff/plain-cv">GitHub</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &middot; Georgi Petkov
+  </footer>
+</body>
+</html>

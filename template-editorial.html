@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Your Name - Job Title
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+  <style>
+   /* ── Palette ────────────────────────────────── */
+        :root {
+            --primary:      #1c1916;
+            --accent:       #8b3a2a;
+            --text:         #2c2826;
+            --muted:        #8c8075;
+            --bg:           #faf7f2;
+            --border:       #d4ccc4;
+            --display:      'Playfair Display', Georgia, serif;
+            --body:         'Lora', Georgia, serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary:  #f0ebe3;
+                --accent:   #d47a5a;
+                --text:     #d8d0c4;
+                --muted:    #7a7068;
+                --bg:       #141210;
+                --border:   #3a322a;
+            }
+
+            body {
+                font-weight: 600;
+            }
+        }
+
+        /* ── Reset ──────────────────────────────────── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ── Base ───────────────────────────────────── */
+        body {
+            font-family: var(--body);
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.65;
+            background-color: var(--bg);
+            padding: 32px 24px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* ── Header ─────────────────────────────────── */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .name {
+            font-family: var(--display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.12em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .title {
+            font-family: var(--body);
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        /* thin ornamental divider below title */
+        .title::after {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--accent);
+            margin: 10px auto 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+        }
+
+        .contact-item + .contact-item::before {
+            content: '·';
+            margin: 0 10px;
+            color: var(--border);
+        }
+
+        .contact-item svg {
+            width: 11px;
+            height: 11px;
+            stroke: var(--muted);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* ── Intro ──────────────────────────────────── */
+        .intro {
+            font-style: italic;
+            font-size: 0.93rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 24px;
+            border-left: 2px solid var(--accent);
+            padding-left: 16px;
+        }
+
+        /* ── Section ────────────────────────────────── */
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-family: var(--display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title::before {
+            content: '● ';
+            color: var(--accent);
+            font-size: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* ── Job ────────────────────────────────────── */
+        .job {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .job:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .job-title {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .job-company {
+            font-family: var(--body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .job-duration {
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        /* ── Education ──────────────────────────────── */
+        .education-item {
+            margin-bottom: 10px;
+        }
+
+        .education-degree {
+            font-family: var(--display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .education-institution {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ── Projects ───────────────────────────────── */
+        .project {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .project-title {
+            font-family: var(--display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* ── Skills / Languages / Interests ─────────── */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .skill, .language, .interest {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            border: 1px solid var(--border);
+            padding: 2px 10px;
+            border-radius: 1px;
+        }
+
+        .languages, .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        /* ── Lists ──────────────────────────────────── */
+        ul {
+            list-style: none;
+            margin-top: 6px;
+            margin-left: 0;
+        }
+
+        li {
+            margin-bottom: 3px;
+            padding-left: 16px;
+            position: relative;
+            font-size: 0.88rem;
+        }
+
+        ul li::before {
+            content: "—";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* ── Responsive ─────────────────────────────── */
+        @media (max-width: 600px) {
+            .name { font-size: 2.2rem; }
+            body { padding: 20px 16px; }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .contact-item + .contact-item::before {
+                display: none;
+            }
+        }
+
+        /* ── Print ──────────────────────────────────── */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 14mm;
+            }
+
+            body {
+                padding: 0;
+                background: #fff;
+                color: #1c1916;
+                font-size: 8.5pt;
+                line-height: 1.4;
+            }
+
+            :root {
+                --primary:  #1c1916;
+                --accent:   #8b3a2a;
+                --text:     #2c2826;
+                --muted:    #7a7268;
+                --bg:       #fff;
+                --border:   #c4bdb6;
+            }
+
+            .container   { max-width: 100%; }
+            .header      { margin-bottom: 12px; }
+            .name        { font-size: 1.9rem; letter-spacing: 0.1em; }
+            .title       { font-size: 0.65rem; margin-bottom: 6px; }
+            .title::after { margin-top: 6px; }
+            .contact-info { margin-top: 8px; }
+            .intro       { margin-bottom: 10px; line-height: 1.45; padding-left: 10px; font-size: 8pt; }
+            .section     { margin-bottom: 9px; }
+            .section-title { margin-bottom: 7px; font-size: 0.75rem; padding-bottom: 4px; }
+            .job         { margin-bottom: 9px; padding-bottom: 0; border-bottom: none; }
+            .project     { margin-bottom: 8px; padding-bottom: 0; border-bottom: none; }
+            .education-item { margin-bottom: 5px; }
+            ul           { margin-top: 3px; }
+            li           { margin-bottom: 1px; font-size: 7.5pt; }
+            .skill, .language { font-size: 7pt; padding: 1px 7px; }
+        }
+  </style>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header">
+    <h1 class="name">
+     YOUR NAME
+    </h1>
+    <p class="title">
+     Job Title
+    </p>
+    <div class="contact-info">
+     <div class="contact-item">
+      <svg viewbox="0 0 24 24">
+       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.45 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l1.83-1.83a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
+       </path>
+      </svg>
+      +000 000 000 000
+     </div>
+     <div class="contact-item">
+      <svg viewbox="0 0 24 24">
+       <rect height="16" rx="2" width="20" x="2" y="4">
+       </rect>
+       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7">
+       </path>
+      </svg>
+      your.email@example.com
+     </div>
+     <div class="contact-item">
+      <svg viewbox="0 0 24 24">
+       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+       </path>
+       <path d="M9 18c-4.51 2-5-2-7-2">
+       </path>
+      </svg>
+      github.com/yourusername
+     </div>
+     <div class="contact-item">
+      <svg viewbox="0 0 24 24">
+       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z">
+       </path>
+       <circle cx="12" cy="10" r="3">
+       </circle>
+      </svg>
+      City, Country
+     </div>
+    </div>
+   </div>
+   <div class="intro">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+   </div>
+   <div class="section">
+    <h2 class="section-title">
+     Work Experience
+    </h2>
+    <div class="job">
+     <div class="job-title">
+      Job Title
+     </div>
+     <div class="job-company">
+      Company Name
+     </div>
+     <div class="job-duration">
+      Year – Year
+     </div>
+     <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+     </p>
+     <ul>
+      <li>
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </li>
+      <li>
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </li>
+     </ul>
+    </div>
+    <div class="job">
+     <div class="job-title">
+      Job Title
+     </div>
+     <div class="job-company">
+      Company Name
+     </div>
+     <div class="job-duration">
+      Year – Year
+     </div>
+     <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+     </p>
+     <ul>
+      <li>
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </li>
+      <li>
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </li>
+      <li>
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </li>
+     </ul>
+    </div>
+   </div>
+   <div class="section">
+    <h2 class="section-title">
+     Education
+    </h2>
+    <div class="education-item">
+     <div class="education-degree">
+      Degree in Field of Study
+     </div>
+     <div class="education-institution">
+      University / School Name
+     </div>
+    </div>
+    <div class="education-item">
+     <div class="education-degree">
+      Degree in Field of Study
+     </div>
+     <div class="education-institution">
+      University / School Name
+     </div>
+    </div>
+   </div>
+   <div class="section">
+    <h2 class="section-title">
+     Personal Projects
+    </h2>
+    <div class="project">
+     <div class="project-title">
+      Project Title
+     </div>
+     <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+     </p>
+    </div>
+    <div class="project">
+     <div class="project-title">
+      Project Title
+     </div>
+     <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+     </p>
+    </div>
+    <div class="project">
+     <div class="project-title">
+      Project Title
+     </div>
+     <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+     </p>
+    </div>
+   </div>
+   <div class="section">
+    <h2 class="section-title">
+     Skills
+    </h2>
+    <div class="skills-container">
+     <div class="skill">
+      Skill One
+     </div>
+     <div class="skill">
+      Skill Two
+     </div>
+     <div class="skill">
+      Skill Three
+     </div>
+     <div class="skill">
+      Skill Four
+     </div>
+     <div class="skill">
+      Skill Five
+     </div>
+     <div class="skill">
+      Skill Six
+     </div>
+     <div class="skill">
+      Skill Seven
+     </div>
+     <div class="skill">
+      Skill Eight
+     </div>
+    </div>
+   </div>
+   <div class="section">
+    <h2 class="section-title">
+     Languages
+    </h2>
+    <div class="languages">
+     <div class="language">
+      Language (Native)
+     </div>
+     <div class="language">
+      Language (Advanced)
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
